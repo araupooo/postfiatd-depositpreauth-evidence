@@ -1,0 +1,12 @@
+$ git clone <pack50> /tmp/pack50-clean-clone
+$ cd /tmp/pack50-clean-clone && git rev-parse HEAD
+7ffd9fa0751c03dd1d98605345a89d62b7c0ac63
+$ python3 evidence/2026-12-26-depositpreauth/harness/model.py > /tmp/pack50-clone-harness.json 2> /tmp/pack50-clone-harness.log
+exit:0
+HARNESS PASS: 56/56 cases passed
+digest: 5f0384c74f825905d85c10957fad74db63ca532c08e41ab65511d4288da6903d
+$ cmp /tmp/pack50-clone-harness.json evidence/2026-12-26-depositpreauth/logs/harness.json && echo JSON_BYTE_IDENTICAL
+JSON_BYTE_IDENTICAL
+$ cmp /tmp/pack50-clone-harness.log evidence/2026-12-26-depositpreauth/logs/harness.log && echo LOG_BYTE_IDENTICAL
+LOG_BYTE_IDENTICAL
+CLEAN CLONE PASS
